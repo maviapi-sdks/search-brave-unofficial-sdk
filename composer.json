@@ -1,0 +1,24 @@
+{
+  "name": "maviapi-sdks/search-brave-unofficial-sdk",
+  "description": "Unofficial Brave Search API client",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "search-brave",
+    "search-brave-api",
+    "unofficial",
+    "sdk",
+    "maviapi"
+  ],
+  "homepage": "https://maviapi.com/apis/search-brave",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "classmap": [
+      "php/"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "search-brave-unofficial-sdk",
+  "version": "0.1.0",
+  "description": "Unofficial Brave Search API client",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./javascript/index.d.ts",
+      "default": "./javascript/index.js"
+    }
+  },
+  "types": "./javascript/index.d.ts",
+  "files": [
+    "javascript"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "search-brave",
+    "search-brave-api",
+    "unofficial",
+    "sdk",
+    "maviapi"
+  ],
+  "homepage": "https://maviapi.com/apis/search-brave",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maviapi-sdks/search-brave-unofficial-sdk.git"
+  },
+  "license": "MIT"
+}
