@@ -152,7 +152,7 @@ Console.WriteLine(result);
 
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
-| [`GET /submit_url`](#get-submit_url) | Asks Brave Search to re-fetch (re-crawl) a public web page, as the form at https://search.brave.com/submit-url does. | 5 |
+| [`GET /submit_url`](#get-submit_url) | Asks Brave Search to re-fetch (re-crawl) a public web page, as its submit-url form does. | 5 |
 
 Try each one in the browser on the [Brave Search API page](https://maviapi.com/apis/search-brave?utm_source=github&utm_medium=readme&utm_campaign=sdk-search-brave).
 
@@ -175,11 +175,13 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/search-brave`. API version 2026-11-28. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/search-brave`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /submit_url`
 
-Asks Brave Search to re-fetch (re-crawl) a public web page, as the form at https://search.brave.com/submit-url does. Returns {"url", "accepted", "status", "message"}: accepted is true when Brave answered HTTP 200, which the form shows as "Thank you for your submission."; status is the HTTP status Brave answered the submission with.
+Asks Brave Search to re-fetch (re-crawl) a public web page, as its submit-url form does.
+
+accepted is true when Brave answered HTTP 200 (the form shows "Thank you for your submission."); status is the HTTP status Brave answered with.
 
 Each successful request uses 5 credits.
 

@@ -29,11 +29,11 @@ export declare class SearchBraveClient {
   constructor(options?: ClientOptions);
   request(path: string, params?: Record<string, unknown>, required?: string[]): Promise<Record<string, any>>;
   /**
-   * Asks Brave Search to re-fetch (re-crawl) a public web page, as the form at
-   * https://search.brave.com/submit-url does. Returns {"url", "accepted", "status",
-   * "message"}: accepted is true when Brave answered HTTP 200, which the form shows as
-   * "Thank you for your submission."; status is the HTTP status Brave answered the
-   * submission with.
+   * Asks Brave Search to re-fetch (re-crawl) a public web page, as its submit-url form
+   * does.
+   *
+   * accepted is true when Brave answered HTTP 200 (the form shows "Thank you for your
+   * submission."); status is the HTTP status Brave answered with.
    *
    * Each successful request uses 5 credits.
    *

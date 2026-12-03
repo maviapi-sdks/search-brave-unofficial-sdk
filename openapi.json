@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Brave Search API",
-    "version": "2026-11-28",
+    "version": "2026-12-02",
     "description": "Ask Brave Search to fetch a public web page again: submit the page's URL and get back whether Brave accepted the submission.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/search-brave",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -25,7 +25,7 @@
       "get": {
         "operationId": "submitUrl",
         "summary": "Submit Url",
-        "description": "Asks Brave Search to re-fetch (re-crawl) a public web page, as the form at https://search.brave.com/submit-url does. Returns {\"url\", \"accepted\", \"status\", \"message\"}: accepted is true when Brave answered HTTP 200, which the form shows as \"Thank you for your submission.\"; status is the HTTP status Brave answered the submission with.\n\nEach successful request uses 5 credits.",
+        "description": "Asks Brave Search to re-fetch (re-crawl) a public web page, as its submit-url form does.\n\naccepted is true when Brave answered HTTP 200 (the form shows \"Thank you for your submission.\"); status is the HTTP status Brave answered with.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
