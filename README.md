@@ -201,8 +201,8 @@ Parameters:
   "accepted": true,
   "status": 200,
   "message": "Thank you for your submission.",
-  "fetched_at": null,
-  "age": null
+  "fetched_at": "2026-11-25T09:30:00.000Z",
+  "age": 0
 }
 ```
 
