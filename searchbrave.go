@@ -76,7 +76,9 @@ func New(apiKey string) *Client {
 //
 //   - url (string): full http:// or https:// address of the public page to re-fetch,
 //     e.g. https://example.com/page
-//   - undefined (string)
+//   - max_age (integer): Serve a stored answer only when it was read at most this many
+//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+//     other value is 400 invalid_max_age
 func (c *Client) SubmitUrl(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/submit_url", params)
 }

@@ -49,7 +49,7 @@ class SearchBraveClient:
         self.base_url = root.rstrip("/") + "/v1/sites/search-brave"
         self.timeout = timeout
 
-    def submit_url(self, *, url: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def submit_url(self, *, url: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Asks Brave Search to re-fetch (re-crawl) a public web page, as its submit-url form
         does.
@@ -62,9 +62,11 @@ class SearchBraveClient:
         Parameters:
           url (string): full http:// or https:// address of the public page to re-fetch,
             e.g. https://example.com/page
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/submit_url", {"url": url, undefined: undefined})
+        return self._get("/submit_url", {"url": url, "max_age": max_age})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}

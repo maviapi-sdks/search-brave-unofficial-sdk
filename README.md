@@ -190,7 +190,7 @@ Methods: `submit_url` (Python, Ruby) · `submitUrl` (JavaScript/TypeScript, PHP,
 Parameters:
 
 - `url` (string, optional): full http:// or https:// address of the public page to re-fetch, e.g. https://example.com/page. Example: `https://example.com/`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>

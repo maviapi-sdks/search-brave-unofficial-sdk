@@ -44,7 +44,9 @@ module SearchBraveSdk
     # Parameters:
     #   url (string): full http:// or https:// address of the public page to re-fetch,
     #     e.g. https://example.com/page
-    #   undefined (string)
+    #   max_age (integer): Serve a stored answer only when it was read at most this many
+    #     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+    #     other value is 400 invalid_max_age
     def submit_url(**params)
       get("/submit_url", params, %w[])
     end

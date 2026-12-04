@@ -49,13 +49,15 @@ class SearchBraveClient
      * Parameters:
      *   $url (string): full http:// or https:// address of the public page to re-fetch,
      *     e.g. https://example.com/page
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function submitUrl(?string $url = null, ?string $undefined = null): array
+    public function submitUrl(?string $url = null, ?int $max_age = null): array
     {
-        return $this->get('/submit_url', ['url' => $url, undefined => $undefined]);
+        return $this->get('/submit_url', ['url' => $url, 'max_age' => $max_age]);
     }
 
     /**
