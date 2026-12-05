@@ -36,6 +36,10 @@ export class SearchBraveClient {
    * submission."); status is the HTTP status Brave answered with.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   submitUrl(params = {}) {
     return this.request("/submit_url", params, []);

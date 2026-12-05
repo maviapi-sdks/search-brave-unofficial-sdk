@@ -185,12 +185,14 @@ accepted is true when Brave answered HTTP 200 (the form shows "Thank you for you
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `submit_url` (Python, Ruby) · `submitUrl` (JavaScript/TypeScript, PHP, Java) · `SubmitUrl` (Go) · `SubmitUrlAsync` (C#)
 
 Parameters:
 
 - `url` (string, optional): full http:// or https:// address of the public page to re-fetch, e.g. https://example.com/page. Example: `https://example.com/`.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
